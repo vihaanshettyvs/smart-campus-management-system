@@ -10,7 +10,7 @@ to discover campus events, register using their student
 profiles and manage their event registrations.
 
 The application uses predefined demonstration events and
-does not include an administrator or organizer interface.
+includes a restricted, read-only organizer reporting portal, but does not include administrator access or event management functionality.
 
 ## Features
 
