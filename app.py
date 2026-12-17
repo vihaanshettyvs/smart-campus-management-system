@@ -3,6 +3,7 @@ import streamlit as st
 from events import seed_events
 from auth import show_auth, logout
 from student import show_student_dashboard
+from organizer import show_organizer_dashboard
 from styles import apply_styles, show_brand
 
 
@@ -108,6 +109,22 @@ def main():
         show_sidebar(user)
         show_brand()
         show_student_dashboard()
+
+    elif user["role"] == "organizer":
+
+        with st.sidebar:
+            st.title("Smart Campus")
+            st.caption("ORGANIZER PORTAL")
+            st.divider()
+            st.subheader(user["name"])
+            st.caption("Organizer account")
+            st.divider()
+
+            if st.button("Log out", width="stretch"):
+                logout()
+
+        show_brand()
+        show_organizer_dashboard()
 
     else:
         st.session_state["user"] = None

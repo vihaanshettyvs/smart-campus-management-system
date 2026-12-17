@@ -202,7 +202,7 @@ def login(email, password):
         cursor = conn.cursor()
 
         cursor.execute(
-            "SELECT * FROM users WHERE email = ? AND role = 'student'",
+            "SELECT * FROM users WHERE email = ?",
             (email,)
         )
         user = cursor.fetchone()
@@ -249,7 +249,7 @@ def show_auth():
     if "user" not in st.session_state:
         st.session_state["user"] = None
 
-    st.header("Student Access")
+    st.header("Campus Portal Access")
     st.write("Log in or create a student account to continue.")
 
     login_tab, signup_tab = st.tabs(["Login", "Student Signup"])

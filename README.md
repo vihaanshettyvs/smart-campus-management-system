@@ -166,3 +166,54 @@ existing student records.
 Developed as a Python programming project by students
 of RV College of Engineering.
 
+
+## Organizer Reporting Portal
+
+The application includes a restricted, read-only organizer portal.
+
+### Features
+
+- Event-wise registration statistics
+- Student names, USNs, emails and academic details
+- Event capacity and remaining seat information
+- Individual event registration CSV downloads
+- Consolidated CSV reports across all events
+- Role-based access control
+- CSV formula injection protection
+
+### Organizer Account Setup
+
+After installing the dependencies, run:
+
+    python setup_organizer.py
+
+Enter and confirm a secure password when prompted.
+
+Launch the application:
+
+    python -m streamlit run app.py
+
+Organizer login email:
+
+    committee@example.invalid
+
+Use the password configured during setup.
+
+Organizer credentials are stored as salted password hashes
+in the local SQLite database. No password is included in
+the repository.
+
+Student signup remains restricted to student accounts.
+Organizers cannot create, edit or delete events through
+the reporting portal.
+
+### Updated Automated Testing
+
+Run both test suites:
+
+    python -m unittest test_system test_organizer -v
+
+The project contains 24 automated tests covering authentication,
+registration, database integrity, organizer access restrictions,
+report generation and CSV export.
+
